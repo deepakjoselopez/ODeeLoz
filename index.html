@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DHS Course Syllabus — District 113</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F7F5F0;
+      --card: #FFFFFF;
+      --border: #E2DDD6;
+      --border-light: #EDE9E3;
+      --text-primary: #1A1814;
+      --text-secondary: #5C5750;
+      --text-tertiary: #9A958E;
+      --shadow: 0 1px 4px rgba(0,0,0,0.06);
+      --radius: 10px;
+      --transition: 0.18s ease;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      margin-bottom: 2rem;
+    }
+    .header-district {
+      font-family: 'Lora', serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 6px;
+    }
+    .header-title {
+      font-family: 'Lora', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+    .header-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 1.25rem 0;
+    }
+
+    /* Subject buttons */
+    .subject-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .btn-subject {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: 'DM Sans', sans-serif;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .btn-subject:hover {
+      border-color: var(--active-color, #185FA5);
+      color: var(--active-color, #185FA5);
+    }
+    .btn-subject.active {
+      background: var(--active-color);
+      border-color: var(--active-color);
+      color: #fff;
+      font-weight: 500;
+    }
+    .btn-subject i { font-size: 15px; }
+
+    /* Grade buttons */
+    .grade-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .btn-grade {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 400;
+      cursor: pointer;
+      border: 1px solid var(--border-light);
+      background: transparent;
+      color: var(--text-tertiary);
+      font-family: 'DM Sans', sans-serif;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .btn-grade:hover { opacity: 0.8; }
+    .btn-grade.active {
+      background: var(--grade-color);
+      border-color: var(--grade-color);
+      color: #fff;
+      font-weight: 500;
+    }
+
+    /* Course header card */
+    .course-card {
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid transparent;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .course-card i { font-size: 22px; margin-top: 1px; flex-shrink: 0; }
+    .course-card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-family: 'Lora', serif;
+    }
+    .course-card-note {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Units */
+    .unit {
+      background: var(--card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      margin-bottom: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .unit-header {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'DM Sans', sans-serif;
+      transition: background var(--transition);
+    }
+    .unit-header:hover { background: var(--bg); }
+    .unit-header.open { background: var(--bg); }
+    .unit-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .unit-header-left i { font-size: 16px; flex-shrink: 0; }
+    .unit-chevron { font-size: 15px; color: var(--text-tertiary); flex-shrink: 0; transition: transform var(--transition); }
+    .unit-header.open .unit-chevron { transform: rotate(180deg); }
+
+    /* Topics */
+    .unit-body { border-top: 1px solid var(--border-light); }
+
+    .topic {
+      border-bottom: 1px solid var(--border-light);
+    }
+    .topic:last-child { border-bottom: none; }
+
+    .topic-header {
+      width: 100%;
+      text-align: left;
+      padding: 10px 16px 10px 40px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      font-family: 'DM Sans', sans-serif;
+      transition: background var(--transition);
+    }
+    .topic-header:hover { background: #FAFAF8; }
+    .topic-header.open { background: var(--topic-bg); }
+
+    .topic-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .topic-title .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--subj-color);
+    }
+    .topic-toggle { font-size: 13px; color: var(--text-tertiary); flex-shrink: 0; margin-top: 2px; }
+
+    .topic-body {
+      padding: 8px 16px 14px 56px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      display: none;
+    }
+    .topic-body.open { display: block; }
+
+    /* Footer */
+    .footer-note {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      margin-top: 2rem;
+      line-height: 1.65;
+      border-top: 1px solid var(--border-light);
+      padding-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <p class="header-district">Township High School District 113 — Deerfield, IL</p>
+    <h1 class="header-title">Course Syllabus</h1>
+    <p class="header-sub">Math, Physics, Chemistry &amp; Biology — Sophomore through Senior year</p>
+  </div>
+
+  <div class="subject-row" id="subjectRow"></div>
+  <div style="margin-bottom:1.25rem">
+    <div class="grade-row" id="gradeRow"></div>
+  </div>
+
+  <div id="courseCard" class="course-card"></div>
+  <div id="unitList"></div>
+
+  <p class="footer-note">
+    Based on Township High School District 113 Program of Studies. Track placement (standard, honors, AP) is determined by prior coursework, teacher recommendation, and math proficiency. Contact your DHS counselor at (224) 632-3000 for personalized placement guidance.
+  </p>
+
+</div>
+
+<script>
+const data = {
+  math: {
+    label: "Mathematics", icon: "ti-math-function", color: "#185FA5", bg: "#E6F1FB",
+    grades: {
+      sophomore: {
+        title: "Geometry / Algebra II",
+        note: "Standard track: Geometry. Accelerated track: Algebra II (if Algebra I completed freshman year)",
+        units: [
+          { name: "Geometry — Core Units", topics: [
+            { t: "Foundations & Logic", d: "Undefined terms (point, line, plane), inductive vs. deductive reasoning, conditional statements, proofs using two-column and paragraph format" },
+            { t: "Parallel & Perpendicular Lines", d: "Transversals, angle pairs (alternate interior, co-interior, corresponding), proving lines parallel, slope relationships" },
+            { t: "Congruent Triangles", d: "SSS, SAS, ASA, AAS, HL congruence postulates; CPCTC; triangle inequality theorem" },
+            { t: "Similarity & Proportional Reasoning", d: "AA, SAS, SSS similarity; scale factors; indirect measurement; geometric mean in right triangles" },
+            { t: "Right Triangles & Trigonometry", d: "Pythagorean theorem and its converse; special triangles (30-60-90, 45-45-90); sin, cos, tan ratios; angles of elevation/depression" },
+            { t: "Quadrilaterals & Polygons", d: "Properties of parallelograms, rectangles, rhombi, squares, trapezoids; interior/exterior angle sums; coordinate proofs" },
+            { t: "Circles", d: "Central and inscribed angles, arc length, sector area, chords, secants, tangents, power of a point, circle equations" },
+            { t: "Area, Surface Area & Volume", d: "Area of polygons and composite figures; surface area and volume of prisms, pyramids, cylinders, cones, spheres; Cavalieri's principle" },
+            { t: "Transformations", d: "Reflections, rotations, translations, dilations; composition of transformations; symmetry; congruence and similarity through transformations" },
+            { t: "Coordinate Geometry", d: "Distance and midpoint formulas; partitioning a segment; proving geometric properties with coordinates" },
+          ]},
+          { name: "Algebra II (Accelerated Track)", topics: [
+            { t: "Review of Algebra I Concepts", d: "Solving equations/inequalities; linear functions; systems of equations; factoring polynomials" },
+            { t: "Quadratic Functions & Equations", d: "Vertex form, standard form, factored form; completing the square; quadratic formula; discriminant; complex numbers introduction" },
+            { t: "Polynomial Functions", d: "Operations on polynomials; remainder and factor theorems; rational roots theorem; graphing higher-degree polynomials; end behavior" },
+            { t: "Rational & Radical Expressions", d: "Simplifying, operating on rational expressions; solving rational and radical equations; extraneous solutions" },
+            { t: "Exponential & Logarithmic Functions", d: "Exponential growth/decay models; logarithm properties; solving exponential/log equations; natural log; compound interest" },
+            { t: "Sequences & Series", d: "Arithmetic and geometric sequences/series; sigma notation; introduction to infinite geometric series" },
+            { t: "Probability & Statistics", d: "Counting principles, permutations, combinations; probability rules; normal distribution; z-scores; regression analysis" },
+          ]},
+        ]
+      },
+      junior: {
+        title: "Pre-Calculus / Algebra II",
+        note: "Standard track: Algebra II. Accelerated: Pre-Calculus / Trigonometry. Honors track available.",
+        units: [
+          { name: "Pre-Calculus", topics: [
+            { t: "Functions — Deep Dive", d: "Domain, range, piecewise functions; operations on functions; inverse functions; function transformations (shifts, reflections, stretches)" },
+            { t: "Polynomial & Rational Functions", d: "Polynomial division; zeros and multiplicities; graphing rational functions; asymptotes (vertical, horizontal, oblique); partial fractions" },
+            { t: "Exponential & Logarithmic Functions", d: "Advanced modeling; natural log; change of base; applications: half-life, population growth, pH, Richter scale" },
+            { t: "Trigonometric Functions", d: "Unit circle; radian/degree conversion; six trig functions; graphs of sin, cos, tan and their transformations; inverse trig functions" },
+            { t: "Trigonometric Identities & Equations", d: "Pythagorean, reciprocal, quotient, co-function identities; sum/difference formulas; double and half-angle formulas; solving trig equations" },
+            { t: "Law of Sines & Cosines", d: "Solving oblique triangles; ambiguous case (SSA); area of a triangle; applications to navigation and surveying" },
+            { t: "Vectors", d: "Vector magnitude, direction; component form; vector operations; dot product; unit vectors; applications in physics" },
+            { t: "Conic Sections", d: "Parabolas, ellipses, hyperbolas: equations, graphs, foci, directrix; standard and general form; applications" },
+            { t: "Polar Coordinates & Complex Numbers", d: "Polar form of complex numbers; De Moivre's theorem; roots of complex numbers; polar graphs" },
+            { t: "Limits & Introduction to Calculus", d: "Intuitive concept of limits; one-sided limits; limit laws; limits at infinity; introduction to continuity; average vs. instantaneous rate of change" },
+          ]},
+        ]
+      },
+      senior: {
+        title: "AP Calculus AB/BC or Statistics",
+        note: "Track options: AP Calculus AB, AP Calculus BC (for advanced students), AP Statistics, or College Algebra/Discrete Math for students who have completed the sequence.",
+        units: [
+          { name: "AP Calculus AB / BC", topics: [
+            { t: "Limits & Continuity", d: "Formal definition; L'Hôpital's rule; squeeze theorem; continuity types; intermediate value theorem; limits involving infinity" },
+            { t: "Differentiation — Fundamentals", d: "Power rule, product/quotient rules, chain rule; implicit differentiation; derivatives of trig, exp, log, inverse functions" },
+            { t: "Applications of Derivatives", d: "Related rates; linear approximation; MVT; increasing/decreasing functions; concavity; curve sketching; optimization problems" },
+            { t: "Integration — Fundamentals", d: "Riemann sums; definite and indefinite integrals; Fundamental Theorem of Calculus (Parts 1 & 2); u-substitution" },
+            { t: "Applications of Integration", d: "Area between curves; volumes of solids of revolution (disk, washer, shell); average value; accumulation functions" },
+            { t: "Differential Equations (AB)", d: "Slope fields; separation of variables; exponential models; logistic growth introduction" },
+            { t: "BC Extensions — Series", d: "(BC only) Sequences and series; convergence tests; power series; Taylor and Maclaurin series; radius and interval of convergence" },
+            { t: "BC Extensions — Parametric & Polar", d: "(BC only) Calculus of parametric equations; polar area and arc length; vector-valued functions" },
+          ]},
+          { name: "AP Statistics (alternate track)", topics: [
+            { t: "Exploring Data", d: "Univariate and bivariate data; graphical displays; summary statistics; normal distributions; transformations" },
+            { t: "Designing Studies", d: "Sampling methods; experiments vs. observational studies; randomization; bias; blocking and confounding" },
+            { t: "Probability", d: "Rules of probability; conditional probability; Bayes' theorem; discrete and continuous random variables; binomial and geometric distributions" },
+            { t: "Statistical Inference", d: "Confidence intervals; hypothesis testing (z-tests, t-tests, chi-square, ANOVA); Type I/II errors; p-values; regression inference" },
+          ]},
+        ]
+      }
+    }
+  },
+  physics: {
+    label: "Physics", icon: "ti-atom", color: "#0F6E56", bg: "#E1F5EE",
+    grades: {
+      sophomore: {
+        title: "Physics (Standard / Honors)",
+        note: "Many DHS students take Physics in 10th grade after Biology freshman year. Honors section moves faster and uses more calculus-based reasoning.",
+        units: [
+          { name: "Mechanics", topics: [
+            { t: "Kinematics", d: "Position, displacement, velocity, acceleration; kinematic equations; free fall; graphical analysis (x-t, v-t, a-t graphs); projectile motion in 2D" },
+            { t: "Newton's Laws of Motion", d: "Inertia; F=ma; action-reaction pairs; free-body diagrams; friction (static and kinetic); normal force; tension; apparent weight" },
+            { t: "Work, Energy & Power", d: "Work-energy theorem; kinetic and potential energy (gravitational, elastic); conservation of mechanical energy; power; energy transformations" },
+            { t: "Momentum & Impulse", d: "Linear momentum; impulse-momentum theorem; conservation of momentum; elastic and inelastic collisions in 1D and 2D" },
+            { t: "Circular Motion & Gravitation", d: "Centripetal acceleration and force; uniform circular motion; universal gravitation; orbital motion; Kepler's laws" },
+            { t: "Rotational Motion", d: "Torque; rotational inertia; angular kinematics; rolling objects; angular momentum and its conservation" },
+          ]},
+          { name: "Waves & Sound", topics: [
+            { t: "Simple Harmonic Motion", d: "Period, frequency, amplitude; spring-mass system; pendulum; energy in SHM; resonance" },
+            { t: "Wave Properties", d: "Transverse and longitudinal waves; wavelength, frequency, speed; wave interference; standing waves; boundary conditions" },
+            { t: "Sound", d: "Sound speed; intensity and decibels; Doppler effect; beats; resonance in open/closed tubes; human hearing" },
+          ]},
+          { name: "Electricity & Magnetism (intro)", topics: [
+            { t: "Electrostatics", d: "Charge and Coulomb's law; electric fields; electric potential and potential energy; conductors and insulators" },
+            { t: "DC Circuits", d: "Ohm's law; resistance; series and parallel circuits; Kirchhoff's laws; power dissipation; capacitors" },
+          ]},
+          { name: "Light & Optics", topics: [
+            { t: "Electromagnetic Spectrum", d: "Properties of light; EM waves; photons; reflection and refraction; Snell's law; total internal reflection" },
+            { t: "Geometric Optics", d: "Plane and curved mirrors; converging and diverging lenses; ray diagrams; thin-lens equation; applications" },
+          ]},
+        ]
+      },
+      junior: {
+        title: "AP Physics 1 or Physics Elective",
+        note: "Juniors may take AP Physics 1 (algebra-based) or, with strong math background, begin AP Physics C. Some students take Physics as juniors if they took Biology and Chemistry first.",
+        units: [
+          { name: "AP Physics 1 (Algebra-Based)", topics: [
+            { t: "Kinematics (Advanced)", d: "Vector decomposition; relative motion; projectile analysis with calculus-level reasoning; motion diagrams" },
+            { t: "Dynamics & Forces (Advanced)", d: "Free-body diagrams for complex systems; friction; tension in Atwood machines and inclined planes; problem-solving strategies" },
+            { t: "Energy & Momentum (Advanced)", d: "Conservation laws applied to complex scenarios; center of mass; inelastic and elastic collisions; impulse approximation" },
+            { t: "Simple Harmonic Motion (Advanced)", d: "Quantitative analysis; energy in SHM; period derivations for spring/pendulum; phase relationships" },
+            { t: "Torque & Rotational Dynamics", d: "Rotational kinematics; Newton's 2nd law for rotation; static equilibrium; angular momentum; rolling without slipping" },
+            { t: "Electric Charge & Circuits", d: "Coulomb's law; field diagrams; Kirchhoff's rules; multi-loop circuit analysis; RC circuits" },
+            { t: "Waves", d: "Superposition; standing wave patterns; harmonics in strings and pipes; resonance; wave energy" },
+            { t: "AP Exam Preparation", d: "Free-response strategies; mathematical modeling; experimental design; error analysis; past AP exam problems" },
+          ]},
+        ]
+      },
+      senior: {
+        title: "AP Physics C (Calculus-Based) or AP Physics 2",
+        note: "AP Physics C: Mechanics and/or Electricity & Magnetism for students with concurrent or completed calculus. AP Physics 2 is algebra-based and covers fluids, thermodynamics, E&M, and modern physics.",
+        units: [
+          { name: "AP Physics C: Mechanics", topics: [
+            { t: "Calculus-Based Kinematics", d: "Position/velocity/acceleration as derivatives and integrals; variable acceleration; numerical methods" },
+            { t: "Newton's Laws with Calculus", d: "Differential equations of motion; variable force; friction models; drag force and terminal velocity" },
+            { t: "Work, Energy, Power (Calculus)", d: "Work as a line integral; potential energy functions; conservative forces; energy conservation with calculus" },
+            { t: "Systems of Particles", d: "Center of mass; linear momentum; rocket propulsion; variable mass systems" },
+            { t: "Rotation (Calculus)", d: "Calculus-based rotational kinematics; moment of inertia by integration; angular momentum; gyroscopes" },
+            { t: "Oscillations", d: "Differential equation of SHM; damped and driven oscillations; resonance; LC circuit analogy" },
+            { t: "Gravitation", d: "Gravitational field and potential energy; orbital energy; escape velocity; Kepler's laws derived with calculus" },
+          ]},
+          { name: "AP Physics C: Electricity & Magnetism", topics: [
+            { t: "Electrostatics with Calculus", d: "Electric field by integration; Gauss's law; electric potential by integration; capacitance; dielectrics" },
+            { t: "Current & Circuits", d: "Drift velocity; resistivity; Kirchhoff's laws; RC circuits with differential equations; power" },
+            { t: "Magnetic Fields", d: "Biot-Savart law; Ampere's law; forces on charges/currents; Hall effect; magnetic flux" },
+            { t: "Electromagnetic Induction", d: "Faraday's law; Lenz's law; motional EMF; inductance; RL circuits; LC and RLC circuits; Maxwell's equations (intro)" },
+          ]},
+        ]
+      }
+    }
+  },
+  chemistry: {
+    label: "Chemistry", icon: "ti-flask", color: "#993C1D", bg: "#FAECE7",
+    grades: {
+      sophomore: {
+        title: "Chemistry (Standard / Honors)",
+        note: "Most DHS sophomores take Chemistry. Prerequisites: Biology, Algebra I. Honors section requires stronger math background and moves at greater depth.",
+        units: [
+          { name: "Foundations of Chemistry", topics: [
+            { t: "Matter & Measurement", d: "States of matter; physical and chemical properties; SI units; significant figures; scientific notation; density; dimensional analysis" },
+            { t: "Atomic Structure", d: "Subatomic particles; Bohr model; quantum mechanical model; electron configuration (aufbau, Hund's, Pauli); valence electrons" },
+            { t: "Periodic Table & Trends", d: "Organization of the periodic table; groups and periods; periodic trends: atomic radius, ionization energy, electronegativity, electron affinity" },
+            { t: "Chemical Bonding", d: "Ionic bonds; covalent bonds (polar and nonpolar); Lewis structures; VSEPR theory; molecular geometry; bond polarity; intermolecular forces" },
+            { t: "Nomenclature", d: "Naming ionic and covalent compounds; binary acids and oxyacids; common polyatomic ions; writing formulas from names" },
+          ]},
+          { name: "Reactions & Stoichiometry", topics: [
+            { t: "Chemical Reactions", d: "Types: synthesis, decomposition, single/double displacement, combustion; predicting products; balancing equations; activity series" },
+            { t: "Stoichiometry", d: "Mole concept; Avogadro's number; molar mass; mole-mole, mass-mass, and mole-mass conversions; limiting reagent; percent yield" },
+            { t: "Gases", d: "Kinetic molecular theory; gas laws: Boyle, Charles, Gay-Lussac, combined; ideal gas law; Dalton's law of partial pressures; stoichiometry with gases" },
+          ]},
+          { name: "Solutions & Equilibrium", topics: [
+            { t: "Solutions", d: "Solubility; concentration units (molarity, mass percent); dilutions; colligative properties; solution stoichiometry" },
+            { t: "Acids & Bases", d: "Arrhenius, Brønsted-Lowry, and Lewis definitions; pH and pOH; strong vs. weak acids/bases; neutralization; titrations" },
+            { t: "Thermochemistry", d: "Heat and temperature; specific heat capacity; calorimetry; enthalpy; Hess's law; formation enthalpies" },
+          ]},
+          { name: "Laboratory Skills", topics: [
+            { t: "Lab Safety & Technique", d: "Safety protocols; use of common glassware; measurement precision and accuracy; data collection and graphing" },
+            { t: "Experimental Design", d: "Identifying variables; writing procedures; error analysis; percent error; lab reports; scientific writing" },
+          ]},
+        ]
+      },
+      junior: {
+        title: "AP Chemistry or Chemistry II",
+        note: "AP Chemistry is a rigorous course equivalent to first-year college general chemistry. Prerequisite: Chemistry with B or better, concurrent enrollment in Pre-Calculus or above.",
+        units: [
+          { name: "AP Chemistry", topics: [
+            { t: "Atomic Structure & Periodicity (Advanced)", d: "Quantum numbers; orbital shapes; effective nuclear charge; detailed periodic trends; photoelectron spectroscopy" },
+            { t: "Bonding & Molecular Structure (Advanced)", d: "Formal charge; resonance; MO theory; hybridization (sp, sp2, sp3, sp3d, sp3d2); polarity and physical properties" },
+            { t: "Intermolecular Forces & States of Matter", d: "London dispersion, dipole-dipole, hydrogen bonding; vapor pressure; phase diagrams; crystal structures; liquid properties" },
+            { t: "Chemical Kinetics", d: "Rate laws; reaction order; integrated rate laws; half-life; Arrhenius equation; reaction mechanisms; catalysis" },
+            { t: "Thermodynamics", d: "Internal energy; enthalpy, entropy, Gibbs free energy; ΔG = ΔH – TΔS; standard free energies; relationship to equilibrium" },
+            { t: "Equilibrium (Advanced)", d: "Equilibrium constant expressions (Kc, Kp, Ka, Kb, Ksp); reaction quotient Q; Le Châtelier's principle; buffer solutions; Henderson-Hasselbalch" },
+            { t: "Electrochemistry", d: "Oxidation-reduction; galvanic and electrolytic cells; standard reduction potentials; Nernst equation; Faraday's laws; corrosion" },
+            { t: "Nuclear Chemistry", d: "Types of decay; nuclear equations; half-life calculations; fission and fusion; applications" },
+            { t: "AP Lab Component", d: "16 required labs including titrations, spectrophotometry, electrochemical cells, kinetics investigations; data analysis and error propagation" },
+          ]},
+        ]
+      },
+      senior: {
+        title: "AP Chemistry (if not taken junior year) / Chemistry Electives",
+        note: "Seniors may continue with AP Chemistry, take Organic Chemistry (if offered), Environmental Science, or other elective science courses.",
+        units: [
+          { name: "Organic Chemistry Introduction (Elective)", topics: [
+            { t: "Hydrocarbons", d: "Alkanes, alkenes, alkynes, aromatics; IUPAC naming; structural and geometric isomers; properties" },
+            { t: "Functional Groups", d: "Alcohols, aldehydes, ketones, carboxylic acids, esters, amines, amides; naming and reactions" },
+            { t: "Reaction Mechanisms", d: "Addition, substitution, elimination reactions; nucleophiles and electrophiles; overview of mechanism types" },
+            { t: "Biochemistry Connections", d: "Carbohydrates, lipids, proteins, nucleic acids; enzyme function; metabolism overview; polymers" },
+          ]},
+          { name: "Environmental Chemistry (Elective)", topics: [
+            { t: "Atmospheric Chemistry", d: "Greenhouse effect; ozone depletion; air pollutants; acid rain formation; photochemical smog" },
+            { t: "Water Chemistry", d: "Water quality parameters; water treatment; eutrophication; pollutants (heavy metals, pesticides, pharmaceuticals)" },
+            { t: "Energy Chemistry", d: "Fossil fuel combustion; alternative energy chemical processes; fuel cells; batteries; nuclear energy" },
+            { t: "Green Chemistry", d: "Principles of green chemistry; sustainable practices; lifecycle analysis; waste reduction" },
+          ]},
+        ]
+      }
+    }
+  },
+  biology: {
+    label: "Biology", icon: "ti-leaf", color: "#3B6D11", bg: "#EAF3DE",
+    grades: {
+      sophomore: {
+        title: "Biology (if not taken freshman year) / Honors Biology",
+        note: "At DHS, Biology is typically required for all students, often in 9th grade. Sophomores may take Honors Biology or, if Biology was their 9th grade course, move to Chemistry.",
+        units: [
+          { name: "Cellular Biology", topics: [
+            { t: "Chemistry of Life", d: "Macromolecules: carbohydrates, lipids, proteins, nucleic acids; enzyme structure, function, and kinetics; water properties; pH" },
+            { t: "Cell Structure & Function", d: "Prokaryotic vs. eukaryotic cells; organelles and their functions; cell membrane (fluid mosaic model); cell wall; cytoskeleton" },
+            { t: "Cell Transport", d: "Passive transport (diffusion, osmosis, facilitated diffusion); active transport; endocytosis/exocytosis; membrane potential" },
+            { t: "Cell Energy — Photosynthesis", d: "Light reactions (photosystems I & II, electron transport); Calvin cycle; C3, C4, CAM pathways; factors affecting photosynthesis" },
+            { t: "Cell Energy — Cellular Respiration", d: "Glycolysis; pyruvate oxidation; Krebs cycle; electron transport chain and oxidative phosphorylation; fermentation; ATP yield" },
+            { t: "Cell Division", d: "Cell cycle (G1, S, G2, M); mitosis stages; cytokinesis; regulation of the cell cycle; cancer as unregulated division" },
+          ]},
+          { name: "Genetics", topics: [
+            { t: "Mendelian Genetics", d: "Mendel's laws; monohybrid and dihybrid crosses; Punnett squares; test crosses; incomplete dominance, codominance, multiple alleles" },
+            { t: "DNA & RNA", d: "DNA structure (Watson-Crick model); DNA replication; transcription; translation; the genetic code; mutations" },
+            { t: "Gene Expression & Regulation", d: "Operon model (prokaryotes); eukaryotic gene regulation; epigenetics; post-transcriptional modification; environmental effects" },
+            { t: "Biotechnology", d: "PCR; gel electrophoresis; restriction enzymes; recombinant DNA; CRISPR-Cas9 overview; applications in medicine and agriculture" },
+          ]},
+        ]
+      },
+      junior: {
+        title: "AP Biology",
+        note: "AP Biology is the most common biology course for juniors or seniors at DHS. It assumes a prior year of biology and significant lab experience.",
+        units: [
+          { name: "AP Biology — Big Idea 1: Evolution", topics: [
+            { t: "Natural Selection", d: "Evidence for evolution; mechanisms: natural selection, genetic drift, gene flow, mutation; Hardy-Weinberg equilibrium; speciation" },
+            { t: "Phylogenetics", d: "Phylogenetic trees and cladograms; systematics; major clades of life; evidence from molecular and morphological data" },
+            { t: "Origin of Life", d: "Hypotheses for the origin of life; RNA world hypothesis; endosymbiotic theory; evidence" },
+          ]},
+          { name: "AP Biology — Big Idea 2: Cellular Processes", topics: [
+            { t: "Cell Structure (Advanced)", d: "Membrane structure and function; signal transduction pathways; endomembrane system; cytoskeleton and cell motility" },
+            { t: "Metabolism (Advanced)", d: "Free energy; coupled reactions; enzyme kinetics (Michaelis-Menten); allosteric regulation; photosynthesis and respiration in detail" },
+            { t: "Cell Communication", d: "Ligand-receptor binding; signal cascades; G-protein coupled receptors; apoptosis; gap junctions and plasmodesmata" },
+          ]},
+          { name: "AP Biology — Big Idea 3: Information Storage", topics: [
+            { t: "DNA Replication (Advanced)", d: "Leading and lagging strands; Okazaki fragments; replication fork; proofreading; telomeres" },
+            { t: "Gene Expression (Advanced)", d: "RNA processing; alternative splicing; small RNAs (miRNA, siRNA); epigenetic regulation; chromatin remodeling" },
+            { t: "Biotechnology (Advanced)", d: "Gel electrophoresis interpretation; transformation; transduction; CRISPR; ethical implications; bioinformatics" },
+          ]},
+          { name: "AP Biology — Big Idea 4: Systems Interactions", topics: [
+            { t: "Plant Form & Function", d: "Tissue systems; water and nutrient transport; tropisms; plant hormones; reproduction; adaptations" },
+            { t: "Animal Physiology", d: "Digestion; circulation; gas exchange; excretion; immune system; nervous system; endocrine system; muscle physiology" },
+            { t: "Ecology", d: "Population dynamics; community ecology; ecosystems; energy flow; nutrient cycles; climate change effects; conservation biology" },
+            { t: "AP Lab Component", d: "Required labs including gel electrophoresis, enzyme activity, photosynthesis, transpiration, population genetics simulation, and ecological surveys" },
+          ]},
+        ]
+      },
+      senior: {
+        title: "AP Biology / Anatomy & Physiology / Environmental Science",
+        note: "Seniors who haven't taken AP Biology may do so in 12th grade. Other options include Anatomy & Physiology and Environmental Science.",
+        units: [
+          { name: "Anatomy & Physiology", topics: [
+            { t: "Organizational Levels", d: "Cells, tissues (epithelial, connective, muscle, nervous), organs, organ systems; homeostasis and feedback mechanisms" },
+            { t: "Integumentary & Skeletal Systems", d: "Skin structure and functions; bone anatomy, histology, and physiology; bone growth and remodeling; joints; skeletal disorders" },
+            { t: "Muscular System", d: "Skeletal, smooth, cardiac muscle; sliding filament model; motor units; neuromuscular junction; muscle fatigue; exercise physiology" },
+            { t: "Nervous System", d: "Neuron structure; action potentials; synaptic transmission; CNS and PNS organization; sensory receptors; brain regions and functions" },
+            { t: "Endocrine System", d: "Hormone types; hypothalamus-pituitary axis; feedback loops; major glands (thyroid, adrenals, pancreas, gonads) and their hormones" },
+            { t: "Cardiovascular & Respiratory Systems", d: "Heart anatomy; cardiac cycle; blood pressure; blood composition; gas exchange; hemoglobin; respiratory regulation" },
+            { t: "Digestive, Urinary & Immune Systems", d: "Digestion enzymes; kidney structure and urine formation; nephron physiology; innate and adaptive immunity; lymphatic system" },
+            { t: "Reproductive System", d: "Male and female anatomy; gametogenesis; hormonal control; fertilization; pregnancy and development overview" },
+          ]},
+          { name: "Environmental Science (Elective)", topics: [
+            { t: "Ecosystems & Biomes", d: "Energy flow; trophic levels; nutrient cycling; major biomes; freshwater and marine ecosystems; biodiversity" },
+            { t: "Human Impact", d: "Population growth; land use; deforestation; agriculture; water use; pollution; waste management; invasive species" },
+            { t: "Climate Change & Energy", d: "Greenhouse effect; carbon cycle disruption; evidence for climate change; renewable vs. fossil fuels; energy policy" },
+            { t: "Sustainability & Solutions", d: "Conservation strategies; sustainability practices; environmental policy; green technology; case studies" },
+          ]},
+        ]
+      }
+    }
+  }
+};
+
+const gradeLabels = { sophomore: "Sophomore (10th)", junior: "Junior (11th)", senior: "Senior (12th)" };
+const gradeColors = { sophomore: "#185FA5", junior: "#0F6E56", senior: "#993C1D" };
+
+let currentSubject = "math";
+let currentGrade = "sophomore";
+let openUnit = null;
+let openTopics = {};
+
+function render() {
+  renderSubjectButtons();
+  renderGradeButtons();
+  renderCourseCard();
+  renderUnits();
+}
+
+function renderSubjectButtons() {
+  const row = document.getElementById("subjectRow");
+  row.innerHTML = "";
+  Object.entries(data).forEach(([key, s]) => {
+    const btn = document.createElement("button");
+    btn.className = "btn-subject" + (key === currentSubject ? " active" : "");
+    btn.style.setProperty("--active-color", s.color);
+    btn.innerHTML = `<i class="ti ${s.icon}"></i>${s.label}`;
+    btn.onclick = () => { currentSubject = key; openUnit = null; openTopics = {}; render(); };
+    row.appendChild(btn);
+  });
+}
+
+function renderGradeButtons() {
+  const row = document.getElementById("gradeRow");
+  row.innerHTML = "";
+  Object.entries(gradeLabels).forEach(([key, label]) => {
+    const btn = document.createElement("button");
+    btn.className = "btn-grade" + (key === currentGrade ? " active" : "");
+    btn.style.setProperty("--grade-color", gradeColors[key]);
+    btn.textContent = label;
+    btn.onclick = () => { currentGrade = key; openUnit = null; openTopics = {}; render(); };
+    row.appendChild(btn);
+  });
+}
+
+function renderCourseCard() {
+  const subj = data[currentSubject];
+  const gd = subj.grades[currentGrade];
+  const card = document.getElementById("courseCard");
+  card.style.background = subj.bg;
+  card.style.borderColor = subj.color + "33";
+  card.innerHTML = `
+    <i class="ti ${subj.icon}" style="color:${subj.color}"></i>
+    <div>
+      <p class="course-card-title" style="color:${subj.color}">${gd.title}</p>
+      <p class="course-card-note">${gd.note}</p>
+    </div>
+  `;
+}
+
+function renderUnits() {
+  const subj = data[currentSubject];
+  const gd = subj.grades[currentGrade];
+  const list = document.getElementById("unitList");
+  list.innerHTML = "";
+
+  gd.units.forEach((unit, ui) => {
+    const unitEl = document.createElement("div");
+    unitEl.className = "unit";
+
+    const isUnitOpen = openUnit === ui;
+
+    const header = document.createElement("button");
+    header.className = "unit-header" + (isUnitOpen ? " open" : "");
+    header.innerHTML = `
+      <span class="unit-header-left">
+        <i class="ti ti-book-2" style="color:${subj.color}"></i>
+        ${unit.name}
+      </span>
+      <i class="ti ti-chevron-down unit-chevron"></i>
+    `;
+    header.onclick = () => {
+      openUnit = openUnit === ui ? null : ui;
+      openTopics = {};
+      renderUnits();
+    };
+
+    unitEl.appendChild(header);
+
+    if (isUnitOpen) {
+      const body = document.createElement("div");
+      body.className = "unit-body";
+
+      unit.topics.forEach((tp, ti) => {
+        const topicKey = `${ui}-${ti}`;
+        const isTopicOpen = !!openTopics[topicKey];
+
+        const topicEl = document.createElement("div");
+        topicEl.className = "topic";
+
+        const th = document.createElement("button");
+        th.className = "topic-header" + (isTopicOpen ? " open" : "");
+        th.style.setProperty("--topic-bg", subj.bg);
+        th.style.setProperty("--subj-color", subj.color);
+        th.innerHTML = `
+          <span class="topic-title">
+            <span class="dot" style="background:${subj.color}"></span>
+            ${tp.t}
+          </span>
+          <i class="ti ${isTopicOpen ? 'ti-minus' : 'ti-plus'} topic-toggle"></i>
+        `;
+        th.onclick = () => {
+          openTopics[topicKey] = !openTopics[topicKey];
+          renderUnits();
+        };
+
+        const tb = document.createElement("div");
+        tb.className = "topic-body" + (isTopicOpen ? " open" : "");
+        tb.style.background = subj.bg;
+        tb.textContent = tp.d;
+
+        topicEl.appendChild(th);
+        topicEl.appendChild(tb);
+        body.appendChild(topicEl);
+      });
+
+      unitEl.appendChild(body);
+    }
+
+    list.appendChild(unitEl);
+  });
+}
+
+render();
+</script>
+</body>
+</html>
